@@ -1,0 +1,11 @@
+[
+  {"sentence": "Show me homes in Austin", "expected": {"tool": "search_listings", "arguments": {"city": "Austin"}}},
+  {"sentence": "Tell me about listing 204", "expected": {"tool": "get_listing", "arguments": {"listing_id": 204}}},
+  {"sentence": "I want to visit listing 318 on Saturday", "expected": {"tool": "schedule_viewing", "arguments": {"listing_id": 318}}},
+  {"sentence": "Cancel my viewing of listing 204", "expected": {"tool": "cancel_viewing", "arguments": {"listing_id": 204}}},
+  {"sentence": "2 bedroom places in Denver under 350k", "expected": {"tool": "search_listings", "arguments": {"city": "Denver", "max_price": 350000, "bedrooms": 2}}},
+  {"sentence": "Don't cancel my visit to listing 204, just remind me what it costs", "expected": {"tool": "get_listing", "arguments": {"listing_id": 204}}},
+  {"sentence": "I want to see a house this weekend", "expected": {"tool": null}},
+  {"sentence": "My budget is 400k. Is now a good time to buy?", "expected": {"tool": null}},
+  {"sentence": "I can't make Saturday anymore for listing 318", "expected": {"tool": "cancel_viewing", "arguments": {"listing_id": 318}}}
+]

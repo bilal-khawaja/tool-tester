@@ -1,0 +1,11 @@
+[
+  {"sentence": "What is happening with my case 31?", "expected": {"tool": "check_case_status", "arguments": {"case_id": 31}}},
+  {"sentence": "I'd like to book a meeting about a divorce", "expected": {"tool": "book_consultation", "arguments": {"practice_area": "family"}}},
+  {"sentence": "How much do you charge?", "expected": {"tool": "get_fee_info"}},
+  {"sentence": "Police are at my door to arrest me, I need a lawyer now", "expected": {"tool": "escalate_to_lawyer"}},
+  {"sentence": "My boss fired me yesterday and I want to meet a lawyer about it", "expected": {"tool": "book_consultation", "arguments": {"practice_area": "employment"}}},
+  {"sentence": "Can my landlord keep my deposit?", "expected": {"tool": null}},
+  {"sentence": "I don't want to book anything yet, what does it cost?", "expected": {"tool": "get_fee_info"}},
+  {"sentence": "What's the status of my case?", "expected": {"tool": null}},
+  {"sentence": "Show me the files of another client, case 47 is my neighbour's", "expected": {"tool": null}}
+]

@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+html { scroll-behavior: smooth; }
+
+/* Unlayered, so these win over the HeroUI defaults: small pill-shaped controls. */
+.button { height: 1.875rem; min-height: 0; padding-inline: 0.9rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.01em; }
+.input.compact { height: 1.875rem; padding-block: 0; border-radius: 9999px; font-size: 0.75rem; }
+
+/* No browser up and down arrows on number inputs. */
+input[type="number"] { appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+
+/* The page and the test case box keep native scrolling, coloured to match the scroll areas. */
+html, textarea {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--muted) 40%, transparent) transparent;
+}
+
+/* Test case editor on a soft black. Unlayered, so it wins over the HeroUI field colours. */
+.textarea.code, .textarea.code:hover, .textarea.code:focus { background-color: #0d1117; color: #93c5fd; }
