@@ -14,6 +14,8 @@ const client = new AiConnect({ freeAnswers: false, openRouterModel: __OPENROUTER
 /** The card the visitor picked; null until they pick one. */
 let selected = null;
 let notify = () => {};
+/** Progress or failure of the last wallet connection, shown in the AI panel. */
+let walletNote = null;
 
 /** Whether the SDK's answering account is the one the picked card stands for. */
 function matchesSelection(state) {
@@ -33,7 +35,9 @@ function publish() {
     return;
   }
   const { state } = client;
-  notify(state.status === 'connected' && !matchesSelection(state) ? { status: 'disconnected' } : state);
+  if (state.status === 'connected' && matchesSelection(state)) notify(state);
+  else if (selected === 'wallet' && walletNote) notify(walletNote);
+  else notify(state.status === 'connected' ? { status: 'disconnected' } : state);
 }
 
 export function onConnectionChange(listener) {
@@ -49,11 +53,19 @@ export function selectOpenAI() {
 
 export async function connectWallet() {
   selected = 'wallet';
+  walletNote = { status: 'connecting', message: 'Waiting for AI Wallet. Unlock it and approve this site.' };
   publish();
   await client.connect();
+  // While another account is signed in, client.state hides why the wallet did not connect.
+  const wallet = client.state.account ? client.walletState : client.state;
+  let problem = '';
   if (!client.walletHost) {
-    throw new Error(`AI Wallet not found. Install it from ${client.installUrl} and reload, or use OpenRouter.`);
+    problem = `AI Wallet not found. Install it from ${client.installUrl} and reload, or use OpenRouter.`;
+  } else if (wallet?.status !== 'connected') {
+    problem = wallet?.message ?? 'AI Wallet did not connect. Unlock it, then click the card again.';
   }
+  walletNote = problem ? { status: 'disconnected', signInFailure: { message: problem } } : null;
+  publish();
 }
 
 export async function signInOpenRouter() {
