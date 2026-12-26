@@ -1,5 +1,3 @@
-"""Online shop tools with fake data."""
-
 from mcp.server.mcpserver import MCPServer
 
 ORDERS = {9: "delayed", 12: "shipped", 15: "delivered"}

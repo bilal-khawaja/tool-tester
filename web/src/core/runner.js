@@ -1,4 +1,3 @@
-/** Run every case several times. `askModel` is passed in so this can be tested without an AI account. */
 import { describeCalls, matches } from './compare.js';
 
 export async function runCases({ cases, tools, repeats, askModel, onResult, onRequest, delayMs = 0 }) {

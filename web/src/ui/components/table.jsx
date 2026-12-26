@@ -1,4 +1,3 @@
-/** Table parts in the shadcn/ui style. */
 const part = (Tag, base) => function Part({ className = '', ...props }) {
   return <Tag className={`${base} ${className}`} {...props} />;
 };

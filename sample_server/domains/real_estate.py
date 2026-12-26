@@ -1,5 +1,3 @@
-"""Real estate agency tools with fake data."""
-
 from mcp.server.mcpserver import MCPServer
 
 LISTINGS = {

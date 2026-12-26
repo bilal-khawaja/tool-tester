@@ -1,4 +1,3 @@
-/** Scroll area in the shadcn/ui style, built on Radix. */
 import * as ScrollAreaPrimitive from '@radix-ui/react-scroll-area';
 
 function ScrollBar({ orientation }) {

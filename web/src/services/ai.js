@@ -5,26 +5,20 @@ const SYSTEM_PROMPT = 'You are a support assistant. Use a tool when one fits the
 
 const TIMEOUT_MS = 60_000;
 
-/** True when this window is only the sign-in popup returning to the page. */
 export const isSignInPopup = finishSignIn() === 'window';
 
-// Pinned so that runs are comparable; the SDK default, openrouter/auto, can change model between requests.
 const client = new AiConnect({ freeAnswers: false, openRouterModel: __OPENROUTER_MODEL__ });
 
-/** The card the visitor picked; null until they pick one. */
 let selected = null;
 let notify = () => {};
-/** Progress or failure of the last wallet connection, shown in the AI panel. */
 let walletNote = null;
 
-/** Whether the SDK's answering account is the one the picked card stands for. */
 function matchesSelection(state) {
   if (selected === 'openrouter') return state.account === 'openrouter';
   if (selected === 'wallet') return !state.account;
   return true;
 }
 
-/** Free OpenRouter models allow 20 requests a minute. */
 export function requestDelayMs() {
   return selected !== 'openai' && client.state.account === 'openrouter' && __OPENROUTER_MODEL__.endsWith(':free') ? 3200 : 0;
 }
@@ -56,7 +50,6 @@ export async function connectWallet() {
   walletNote = { status: 'connecting', message: 'Waiting for AI Wallet. Unlock it and approve this site.' };
   publish();
   await client.connect();
-  // While another account is signed in, client.state hides why the wallet did not connect.
   const wallet = client.state.account ? client.walletState : client.state;
   let problem = '';
   if (!client.walletHost) {
@@ -70,19 +63,15 @@ export async function connectWallet() {
 
 export async function signInOpenRouter() {
   selected = 'openrouter';
-  // Prefer the account signed in on this page over a connected wallet.
   client.answerWith('web');
   publish();
-  // Every click opens the sign-in, so a stale or used-up key can be replaced.
   await client.signIn('openrouter');
 }
 
-/** Returns the tool calls the model asked for. They are not executed. */
 export async function askModel(sentence, tools) {
   if (selected === 'openai') return askOpenAI(SYSTEM_PROMPT, sentence, tools);
   const { state } = client;
   if (state.status !== 'connected' || !matchesSelection(state)) throw new Error('Connect your AI first');
-  // Never log the sign-in credential: only what is needed to debug a request.
   console.info('[tool-tester] request', { provider: state.providerName, model: state.model, sentence });
   const started = Date.now();
   const seconds = () => (Date.now() - started) / 1000;

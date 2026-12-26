@@ -1,11 +1,11 @@
 import { describeCalls } from '../core/compare.js';
+import { Progress } from './components/progress.jsx';
 import { ScrollArea } from './components/scroll-area.jsx';
 import {
   Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow,
 } from './components/table.jsx';
 import { Panel } from './Panel.jsx';
 
-/** Tool names and model output are untrusted; React escapes all of it. */
 function ResultRow({ result: { testCase, passed, runs, failures, errors } }) {
   const { tool, arguments: args = {} } = testCase.expected;
   const problems = [...failures, ...errors.map((message) => `error: ${message}`)];
@@ -21,11 +21,12 @@ function ResultRow({ result: { testCase, passed, runs, failures, errors } }) {
   );
 }
 
-export function ResultsPanel({ message, results }) {
+export function ResultsPanel({ message, progress, results }) {
   const passed = results.reduce((sum, result) => sum + result.passed, 0);
   const runs = results.reduce((sum, result) => sum + result.runs, 0);
   return (
     <Panel id="report" step="4" title="Results">
+      {progress && <Progress {...progress} />}
       <p role="status" className="break-words text-sm text-accent">{message}</p>
       <ScrollArea className="rounded-lg border border-border" viewportClassName="max-h-[36rem]">
         <Table className="min-w-[40rem]">

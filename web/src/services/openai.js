@@ -1,5 +1,3 @@
-/** Direct OpenAI calls through the dev server proxy. This path does not use AI Connect. */
-
 export const OPENAI_MODEL = __OPENAI_MODEL__;
 
 export async function askOpenAI(systemPrompt, sentence, tools) {

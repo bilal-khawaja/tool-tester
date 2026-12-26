@@ -1,10 +1,3 @@
-"""Sample MCP servers with fake data, for trying Tool Tester.
-
-    http://127.0.0.1:8000/shop
-    http://127.0.0.1:8000/law
-    http://127.0.0.1:8000/realestate
-"""
-
 import contextlib
 
 import uvicorn

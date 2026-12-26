@@ -8,7 +8,6 @@ const SOURCES = [
   { id: 'openai', name: 'OpenAI', model: OPENAI_MODEL, note: 'Local use only. Key stays in web/.env.' },
 ];
 
-/** Each card selects its source; the chosen one is blue. */
 export function AiPanel({ status, connected, selected, onOpenRouter, onWallet, onOpenAI }) {
   const actions = { openrouter: onOpenRouter, wallet: onWallet, openai: onOpenAI };
   return (

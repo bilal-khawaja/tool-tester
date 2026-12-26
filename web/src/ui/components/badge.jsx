@@ -1,4 +1,3 @@
-/** Badge in the shadcn/ui style. */
 const VARIANTS = {
   success: 'border-success/30 bg-success/15 text-success',
   destructive: 'border-danger/30 bg-danger/15 text-danger',

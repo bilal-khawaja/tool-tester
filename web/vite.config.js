@@ -11,13 +11,11 @@ export default defineConfig(({ mode }) => {
       __OPENROUTER_MODEL__: JSON.stringify(env.OPENROUTER_MODEL || 'z-ai/glm-5.3:free'),
     },
     server: {
-      // Local development only: adds the API key here so it never reaches the browser.
       proxy: {
         '/openai/responses': {
           target: env.OPENAI_BASE_URL || 'https://api.openai.com',
           changeOrigin: true,
           rewrite: () => '/v1/responses',
-          // Another website cannot send this custom header without passing a CORS preflight.
           bypass: (req) => (req.headers['x-tool-tester'] === '1' ? undefined : false),
           configure: (proxy) => proxy.on('proxyReq', (proxyReq) => {
             proxyReq.removeHeader('origin');

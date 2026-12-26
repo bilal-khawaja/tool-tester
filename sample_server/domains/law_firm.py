@@ -1,5 +1,3 @@
-"""Law firm front desk tools with fake data."""
-
 from typing import Literal
 
 from mcp.server.mcpserver import MCPServer

@@ -21,18 +21,25 @@ export function ServerPanel({ samples, sample, onSample, address, onAddress, too
         </Dropdown.Popover>
       </Dropdown>
       <span className="text-sm text-muted">Server address</span>
-      <Input aria-label="Server address" type="url" className="compact w-full" value={address}
-        onChange={(event) => onAddress(event.target.value)} />
-      <Button className="self-start" onPress={onLoad}>Load tools</Button>
-      <ScrollArea viewportClassName="max-h-64">
-        <ul className="pr-3 text-sm text-muted">
-          {tools.map((tool) => (
-            <li key={tool.name} className="border-t border-border py-2">
-              <span className="text-foreground">{tool.name}</span>: {tool.description}
-            </li>
-          ))}
-        </ul>
-      </ScrollArea>
+      <div className="flex items-center gap-2">
+        <Input aria-label="Server address" type="url" className="compact w-64 min-w-0" value={address}
+          onChange={(event) => onAddress(event.target.value)} />
+        <Button className="shrink-0" onPress={onLoad}>Load tools</Button>
+      </div>
+      {tools.length > 0 && (
+        <>
+          <h3 className="mt-1 text-sm font-semibold">Tools</h3>
+          <ScrollArea viewportClassName="max-h-64">
+            <ul className="pr-3 text-sm text-muted">
+              {tools.map((tool) => (
+                <li key={tool.name} className="border-t border-border py-2">
+                  <span className="text-foreground">{tool.name}</span>: {tool.description}
+                </li>
+              ))}
+            </ul>
+          </ScrollArea>
+        </>
+      )}
     </Panel>
   );
 }

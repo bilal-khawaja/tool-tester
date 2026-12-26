@@ -1,5 +1,3 @@
-/** Parse and check the test cases the user typed. */
-
 export function parseCases(text, toolNames) {
   const cases = JSON.parse(text);
   if (!Array.isArray(cases) || cases.length === 0) throw new Error('Test cases must be a non-empty list');
